@@ -5,23 +5,87 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background: white;
+    width: 350px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #312e81;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3730a3;
+}
+
+</style>
 <body>
-    <h1>Firebase Learning</h1>
+
+    <div class="container">
+        <h1>Student Form (Firebase CRUD )</h1>
+        <form id="Student-Form">
+            
+            <input type="text" id="name" placeholder="Enter your name" required/>
+
+            <input type="number" id="age" placeholder="Enter your age" required/>
+
+            <button type="button" id="save-btn">
+                Add Student
+            </button>
+        </form>
+    </div>
+
+<script src="./app.js" type="module"></script>
+
 </body>
 
-<script type="module">
-    
-import{initializeApp}from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import{getFirestore}from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore";
-const firebaseConfig = {
-  apiKey: "AIzaSyBCMZaa4qTQcFe19tzgGBS0olAhoBKe3nw",
-  authDomain: "fir-learning-264e9.firebaseapp.com",
-  projectId: "fir-learning-264e9",
-  storageBucket: "fir-learning-264e9.firebasestorage.app",
-  messagingSenderId: "1006702901762",
-  appId: "1:1006702901762:web:56826aeca6dae868c1c51b"
-};
-const app=initializeApp(firebaseConfig);
-const db=getFirestore(app);
- </script>
+
 </html>
