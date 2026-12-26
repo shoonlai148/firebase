@@ -1,5 +1,5 @@
 import{initializeApp}from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import{getFirestore,collection,addDoc}from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import{getFirestore,collection,addDoc,getDocs}from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBCMZaa4qTQcFe19tzgGBS0olAhoBKe3nw",
@@ -11,12 +11,12 @@ const firebaseConfig = {
 };
 
 const app=initializeApp(firebaseConfig);
-const db=getFirestore(app);
+const database=getFirestore(app);
 
 const saveBtn=document.getElementById("save-btn");
 const nameInput=document.getElementById("name");
 const ageInput=document.getElementById("age");
-
+const studentUl=document.getElementById("student-Ul");
 
 saveBtn.addEventListener("click",()=>{
     const userData={
@@ -25,9 +25,19 @@ saveBtn.addEventListener("click",()=>{
         
     };
             
-    addDoc(collection(db,"users"),userData);
+    addDoc(collection(database,"users"),userData);
     nameInput.value="";
     ageInput.value="";
 
 });
+async function renderUsers(){
+    const docs=await getDocs(collection(database,"users"));
+    
+    docs.forEach((docs)=>{
 
+        const user=docs.data();
+
+       studentUl.innerHTML += `<li>${user.name}</li>`;
+    });
+}
+renderUsers();

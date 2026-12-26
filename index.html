@@ -1,91 +1,118 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Student List</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<style>
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+<body class="bg-slate-100 min-h-screen flex justify-center items-center p-4">
 
-body {
-    font-family: Arial, sans-serif;
-    background: #eef2ff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-}
+    <div class="bg-white w-full max-w-md p-6 rounded-xl shadow-lg">
 
-.container {
-    background: white;
-    width: 350px;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
+        <!-- Heading -->
+        <h2 class="text-xl font-bold text-center text-gray-800 mb-5">
+            Student List (Firebase CRUD)
+        </h2>
 
-h2 {
-    text-align: center;
-    color: #312e81;
-    margin-bottom: 25px;
-}
+        <!-- Student Form -->
+        <form id="student-form">
 
-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
-}
+            <input
+                type="text"
+                id="name"
+                placeholder="Student name"
+                required
+                class="w-full border border-gray-300 rounded-md px-3 py-2 mb-3 outline-none focus:ring-2 focus:ring-blue-500"
+            >
 
-input {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 20px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 15px;
-}
+            <input
+                type="number"
+                id="age"
+                placeholder="Age"
+                required
+                class="w-full border border-gray-300 rounded-md px-3 py-2 mb-3 outline-none focus:ring-2 focus:ring-blue-500"
+            >
 
-button {
-    width: 100%;
-    padding: 12px;
-    background: #4f46e5;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #3730a3;
-}
-
-</style>
-<body>
-
-    <div class="container">
-        <h1>Student Form (Firebase CRUD )</h1>
-        <form id="Student-Form">
-            
-            <input type="text" id="name" placeholder="Enter your name" required/>
-
-            <input type="number" id="age" placeholder="Enter your age" required/>
-
-            <button type="button" id="save-btn">
+            <button
+                type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-md transition">
                 Add Student
             </button>
+
         </form>
+
+        <!-- Student List -->
+        <div class="mt-5">
+
+            <h3 class="text-lg font-bold text-gray-800 mb-3">
+                Students
+            </h3>
+
+            <ul id="student-list" class="space-y-2">
+
+            </ul>
+
+        </div>
+
     </div>
 
-<script src="./app.js" type="module"></script>
+    <script>
+
+        const form = document.getElementById("student-form");
+
+        const nameInput = document.getElementById("name");
+
+        const ageInput = document.getElementById("age");
+
+        const studentList = document.getElementById("student-list");
+
+
+
+        // Add Student
+        form.addEventListener("submit", function(e) {
+
+            e.preventDefault();
+
+            const name = nameInput.value.trim();
+
+            const age = ageInput.value;
+
+            const li = document.createElement("li");
+
+            li.className = "flex justify-between items-center bg-gray-50 p-3 rounded-md";
+
+            li.innerHTML = `
+                <span class="text-sm text-gray-800">
+                    ${name} - ${age}
+                </span>
+
+                <button
+                    onclick="deleteStudent(this)"
+                    class="bg-red-500 hover:bg-red-600 text-white text-sm px-3 py-2 rounded-md">
+                    Delete
+                </button>
+            `;
+
+            studentList.appendChild(li);
+
+            form.reset();
+
+        });
+
+
+        // Delete Student
+        function deleteStudent(button) {
+
+            button.parentElement.remove();
+
+        }
+
+    </script>
 
 </body>
-
-
 </html>
