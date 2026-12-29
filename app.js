@@ -2,12 +2,12 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-
 import {getFirestore, collection, addDoc, getDocs, doc, deleteDoc} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAuCxtRRZ86iPWN9wr0C3cWBD9daO4iOpk",
-  authDomain: "fir-learning-c9ad3.firebaseapp.com",
-  projectId: "fir-learning-c9ad3",
-  storageBucket: "fir-learning-c9ad3.firebasestorage.app",
-  messagingSenderId: "302255921285",
-  appId: "1:302255921285:web:b5bb25f8f51066f0d071ec"
+  apiKey: "AIzaSyBCMZaa4qTQcFe19tzgGBS0olAhoBKe3nw",
+  authDomain: "fir-learning-264e9.firebaseapp.com",
+  projectId: "fir-learning-264e9",
+  storageBucket: "fir-learning-264e9.firebasestorage.app",
+  messagingSenderId: "1006702901762",
+  appId: "1:1006702901762:web:56826aeca6dae868c1c51b"
 };
 
 const app = initializeApp(firebaseConfig);
